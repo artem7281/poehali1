@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поехали!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef1f6;
+      display: flex;
+      justify-content: center;
+      padding: 40px 30px;
+    }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 36px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1b32;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      background: #f0f2f7;
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .nav a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6f7d98;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.25s;
+    }
+
+    .nav a:hover {
+      background: #e5e9f0;
+    }
+
+    .nav a.active {
+      background: #ffffff;
+      color: #1a5cff;
+      box-shadow: 0 2px 12px rgba(26, 92, 255, 0.12);
+      font-weight: 600;
+    }
+
+    .main-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 40px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b1b32;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: #6f7d98;
+      margin-bottom: 24px;
+    }
+
+    .support-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f2a44;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 14px 18px;
+      font-size: 16px;
+      background: #f8faff;
+      border: 1.5px solid #e2e9f2;
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.2s;
+      color: #0b1b32;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #1a5cff;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(26, 92, 255, 0.06);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #a0b3cc;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 160px;
+    }
+
+    .form-group .hint {
+      font-size: 13px;
+      color: #a0b3cc;
+      margin-top: 4px;
+    }
+
+    .btn-send {
+      width: 100%;
+      padding: 16px;
+      background: #1a5cff;
+      border: none;
+      border-radius: 60px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 6px 20px rgba(26, 92, 255, 0.25);
+      margin-top: 6px;
+    }
+
+    .btn-send:hover {
+      background: #0e4ad0;
+    }
+
+    .btn-send:active {
+      transform: scale(0.97);
+    }
+
+    .footer-link {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #eef2f7;
+      text-align: center;
+      font-size: 14px;
+      color: #6f7d98;
+    }
+
+    .footer-link a {
+      color: #1a5cff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px 16px;
+      }
+      .header {
+        padding: 18px 18px 14px;
+      }
+      .main-card {
+        padding: 20px 18px 18px;
+      }
+      .logo {
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .nav a {font-size: 13px;
+        padding: 10px 0;
+      }
+      .page-title {
+        font-size: 20px;
+      }
+      .page-subtitle {
+        font-size: 14px;
+      }
+      .btn-send {
+        font-size: 16px;
+        padding: 14px;
+      }
+      .form-group textarea {
+        min-height: 130px;
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 900px) {
+      .container {
+        max-width: 680px;
+      }
+      .main-card {
+        padding: 26px 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">Поехали!</div>
+
+      <div class="nav">
+        <a href="Главная.html">Главная</a>
+        <a href="Карта.html">Карта</a>
+        <a href="Фильтры.html">Фильтры</a>
+        <a href="Профиль.html">Профиль</a>
+      </div>
+    </div>
+
+    <div class="main-card">
+
+      <div class="page-title">Поддержка</div>
+      <div class="page-subtitle">Опишите здесь вашу проблему </div>
+
+      <form class="support-form">
+        <div class="form-group">
+          <label for="topic">Тема обращения</label>
+          <input type="text" id="topic" placeholder="Например: проблема с оплатой" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Сообщение</label>
+          <textarea id="message" placeholder="Опишите подробно вашу проблему..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-send">Отправить</button>
+      </form>
+
+      
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поехали!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef1f6;
+      display: flex;
+      justify-content: center;
+      padding: 40px 30px;
+    }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 36px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1b32;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      background: #f0f2f7;
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .nav a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6f7d98;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.25s;
+    }
+
+    .nav a:hover {
+      background: #e5e9f0;
+    }
+
+    .nav a.active {
+      background: #ffffff;
+      color: #1a5cff;
+      box-shadow: 0 2px 12px rgba(26, 92, 255, 0.12);
+      font-weight: 600;
+    }
+
+    .main-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 40px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b1b32;
+      margin-bottom: 22px;
+    }
+
+    .route-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .route-field {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #f8faff;
+      border-radius: 14px;
+      border: 1.5px solid #eef2f7;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .route-field:hover {
+      border-color: #1a5cff;
+      background: #ffffff;
+    }
+
+    .route-field .icon {
+      font-size: 20px;
+      width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .route-field .field-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-field .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #6f7d98;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .route-field .field-value {
+      font-size: 16px;
+      font-weight: 450;
+      color: #0b1b32;
+    }
+
+    .route-field .field-value.placeholder {
+      color: #a0b3cc;
+    }
+
+    .route-field .chevron {
+      color: #b0c0d4;
+      font-size: 18px;
+    }
+
+    .transport-section {
+      margin-bottom: 32px;
+    }
+
+    .transport-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6f7d98;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+    }
+
+    .transport-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .transport-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #f8faff;
+      border: 1.5px solid #eef2f7;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+      font-weight: 450;
+      color: #6f7d98;
+      text-decoration: none;
+    }
+
+    .transport-option:hover {
+      border-color: #b0c0d4;
+      background: #ffffff;
+    }
+
+    .transport-option.active {
+      background: #eef2ff;
+      border-color: #1a5cff;
+      color: #1a5cff;
+      font-weight: 500;
+    }
+
+    .transport-option .emoji {font-size: 18px;
+    }
+
+    .routes-section {
+      border-top: 1px solid #eef2f7;
+      padding-top: 22px;
+    }
+
+    .routes-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0b1b32;
+      margin-bottom: 14px;
+    }
+
+    .route-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: #f8faff;
+      border-radius: 14px;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .route-item:hover {
+      background: #eef2ff;
+      transform: translateX(4px);
+    }
+
+    .route-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .route-item .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .route-item .star {
+      color: #f5a623;
+      font-size: 18px;
+    }
+
+    .route-item .address {
+      font-size: 15px;
+      font-weight: 450;
+      color: #1f2a44;
+    }
+
+    .route-item .date {
+      font-size: 14px;
+      color: #6f7d98;
+    }
+
+    .route-item .chevron {
+      color: #b0c0d4;
+      font-size: 18px;
+      margin-left: 12px;
+    }
+
+    .btn-route {
+      width: 100%;
+      padding: 16px;
+      background: #1a5cff;
+      border: none;
+      border-radius: 60px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 6px 20px rgba(26, 92, 255, 0.25);
+      margin-top: 24px;
+    }
+
+    .btn-route:hover {
+      background: #0e4ad0;
+    }
+
+    .btn-route:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px 16px;
+      }
+      .header {
+        padding: 18px 18px 14px;
+      }
+      .main-card {
+        padding: 20px 18px 18px;
+      }
+      .logo {
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .nav a {
+        font-size: 13px;
+        padding: 10px 0;
+      }
+      .page-title {
+        font-size: 20px;
+        margin-bottom: 18px;
+      }
+      .route-field {
+        padding: 14px 16px;
+      }
+      .route-field .field-value {
+        font-size: 14px;
+      }
+      .transport-options {
+        gap: 8px;
+      }
+      .transport-option {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+      .route-item {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .route-item .address {
+        font-size: 14px;
+      }
+      .btn-route {
+        font-size: 16px;
+        padding: 14px;
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 900px) {
+      .container {
+        max-width: 680px;
+      }
+      .main-card {
+        padding: 26px 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">Поехали!</div>
+
+      <!-- Навигация -->
+      <div class="nav">
+        <a href="Главная.html">Главная</a>
+        <a href="Карта.html">Карта</a>
+        <a href="Фильтры.html" class="active">Фильтры</a>
+        <a href="Профиль.html">Профиль</a>
+      </div>
+    </div>
+    <div class="main-card">
+
+      <div class="page-title">Построить маршрут</div>
+
+      <!-- Поля маршрута -->
+      <div class="route-fields">
+        <div class="route-field">
+          <span class="icon">🟢</span>
+          <div class="field-content">
+            <span class="field-label">Откуда</span>
+            <span class="field-value placeholder">Укажите адрес</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+
+        <div class="route-field">
+          <span class="icon">🔴</span>
+          <div class="field-content">
+            <span class="field-label">Куда</span>
+            <span class="field-value placeholder">Укажите адрес</span>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      </div>
+
+      <div class="transport-section">
+        <div class="transport-label">Транспорт</div>
+        <div class="transport-options">
+          <a href="#" class="transport-option active">
+            <span class="emoji">🚕</span> Такси
+          </a>
+          <a href="#" class="transport-option">
+            <span class="emoji">🚌</span> Автобус
+          </a>
+          <a href="#" class="transport-option">
+            <span class="emoji">🛴</span> Самокат
+          </a>
+          <a href="#" class="transport-option">
+            <span class="emoji">🚄</span> Поезд
+          </a>
+          <a href="#" class="transport-option">
+            <span class="emoji">🚲</span> Велосипед
+          </a>
+          <a href="#" class="transport-option">
+            <span class="emoji">🚗</span> Каршеринг
+          </a>
+        </div>
+      </div>
+
+      <button class="btn-route">Построить маршрут</button>
+      <div class="routes-section">
+        <div class="routes-title">Недавние маршруты</div>
+
+        <div class="route-item">
+          <div class="left">
+            <span class="star">⭐</span>
+            <span class="address">г. Тверь, ул. Озерная, 4</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="date">21.02.2026</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="route-item">
+          <div class="left">
+            <span class="star">⭐</span>
+            <span class="address">г. Тверь, ул. Советская, 12</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="date">19.02.2026</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="route-item">
+          <div class="left">
+            <span class="star">⭐</span>
+            <span class="address">г. Тверь, ул. Можайского, 9</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="date">15.02.2026</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="route-item">
+          <div class="left">
+            <span class="star">⭐</span>
+            <span class="address">г. Тверь, ул. Ленина, 1</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="date">10.01.2026</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+<select id="type">
+
+<option>buses</option>
+
+<option>taxi</option>
+
+<option>scooters</option>
+
+</select>
+
+<div
+id="result"
+style="
+margin-top:20px;
+">
+</div>
+
+<button
+onclick="show()">
+
+Показать
+
+</button>
+
+<div id="out"></div>
+
+<script>
+
+let selected=
+"taxi";
+
+document
+.querySelectorAll(
+".transport-option"
+)
+
+.forEach(
+
+btn=>{
+
+btn.onclick=
+async ()=>{
+
+document
+.querySelectorAll(
+".transport-option"
+)
+
+.forEach(
+x=>
+x.classList.remove(
+"active"
+)
+);
+
+btn.classList.add(
+"active"
+);
+
+selected=
+
+btn.innerText
+.toLowerCase();
+
+};
+
+}
+
+);
+
+async function build(){
+
+let map={
+
+"такси":
+"taxi",
+
+"автобус":
+"buses",
+
+"самокат":
+"scooters",
+
+"поезд":
+"trains",
+
+"велосипед":
+"bicycles",
+
+"каршеринг":
+"carsharing_cars"
+
+};
+
+let r=
+await fetch(
+
+`/poehali/backend/api/transport/${map[selected]}.php`
+
+);
+
+let data=
+await r.json();
+
+result.innerHTML=
+
+data
+.map(
+
+x=>
+
+`
+
+<div
+class="route-item">
+
+${JSON.stringify(x)}
+
+</div>
+
+`
+
+)
+
+.join("");
+
+}
+
+document
+.querySelector(
+".btn-route"
+)
+
+.onclick=
+
+build;
+
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поехали!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef1f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 30px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 32px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1b32;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 36px 40px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .auth-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0b1b32;
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      font-size: 15px;
+      color: #6f7d98;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f2a44;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 16px;
+      background: #f8faff;
+      border: 1.5px solid #e2e9f2;
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.2s;
+      color: #0b1b32;
+    }
+
+    .form-group input:focus {
+      border-color: #1a5cff;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(26, 92, 255, 0.06);
+    }
+
+    .form-group input::placeholder {
+      color: #a0b3cc;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      background: #1a5cff;
+      border: none;
+      border-radius: 60px;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 6px 20px rgba(26, 92, 255, 0.25);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      background: #0e4ad0;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: #eef2f7;
+    }
+
+    .divider-text {
+      font-size: 14px;
+      color: #a0b3cc;
+      font-weight: 450;
+    }
+
+    .alt-button {
+      width: 100%;
+      padding: 14px;
+      background: #f8faff;
+      border: 1.5px solid #eef2f7;
+      border-radius: 60px;
+      color: #1f2a44;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .alt-button:hover {
+      border-color: #1a5cff;
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(26, 92, 255, 0.08);
+    }
+
+    .alt-button .icon {
+      font-size: 20px;
+    }
+
+    .auth-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: #6f7d98;
+    }
+
+    .auth-footer a {
+      color: #1a5cff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 20px 16px;
+      }
+      .header {
+        padding: 18px 18px 14px;
+      }
+      .auth-card {
+        padding: 24px 20px 22px;
+      }
+      .logo {
+        font-size: 22px;
+      }
+      .auth-title {
+        font-size: 20px;
+      }
+      .auth-subtitle {font-size: 14px;
+      }
+      .btn-primary {
+        font-size: 16px;
+        padding: 14px;
+      }
+      .alt-button {
+        font-size: 14px;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">Поехали!</div>
+    </div>
+
+    <div class="auth-card">
+
+      <div class="auth-title">Создание аккаунта</div>
+      <div class="auth-subtitle">Введите свой номер телефона</div>
+
+      <form>
+        <div class="form-group">
+          <label for="email">Номер телефона</label>
+          <input type="phone" id="phone" placeholder="+7..." />
+        </div>
+
+        <a href="Главная.html" class="btn-primary">Продолжить</a>
+      </form>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">или</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <a href="регистрациятел.html" class="alt-button">
+        <span class="icon">📱</span>
+        Продолжить с помощью email
+      </a>
+
+    </div>
+
+  </div>
+<script>
+
+async function register(){
+
+let body={
+
+name:
+document
+.getElementById("name")
+.value,
+
+phone:
+document
+.getElementById("phone")
+.value,
+
+email:
+document
+.getElementById("email")
+.value
+
+};
+
+await fetch(
+
+"/poehali/backend/api/auth/register.php",
+
+{
+
+method:"POST",
+
+body:
+JSON.stringify(
+body
+)
+
+}
+
+);
+
+location=
+"Профиль.html";
+
+}
+
+</script>
+
+
+<input id="name">
+
+<input id="phone">
+
+<input id="email">
+
+<button onclick="register()">
+
+Регистрация
+
+</button>
+</body>
+</html>

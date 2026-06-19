@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поехали!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef1f6;
+      display: flex;
+      justify-content: center;
+      padding: 40px 30px;
+    }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 36px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1b32;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      background: #f0f2f7;
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .nav a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6f7d98;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.25s;
+    }
+
+    .nav a:hover {
+      background: #e5e9f0;
+    }
+
+    .nav a.active {
+      background: #ffffff;
+      color: #1a5cff;
+      box-shadow: 0 2px 12px rgba(26, 92, 255, 0.12);
+      font-weight: 600;
+    }
+
+    .map-container {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 30px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .map-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b1b32;
+    }
+
+    .map-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .map-btn {
+      padding: 8px 16px;
+      background: #f8faff;
+      border: 1.5px solid #eef2f7;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6f7d98;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .map-btn:hover {
+      border-color: #1a5cff;
+      color: #1a5cff;
+      background: #ffffff;
+    }
+
+    .map-btn.active {
+      background: #1a5cff;
+      border-color: #1a5cff;
+      color: #ffffff;
+    }
+
+    .map-visual {
+      background: #e8ecf3;
+      border-radius: 18px;
+      height: 420px;
+      position: relative;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(26, 92, 255, 0.05) 0%, transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(26, 92, 255, 0.03) 0%, transparent 50%);
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(180, 190, 210, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 190, 210, 0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .road {
+      position: absolute;
+      background: rgba(180, 190, 210, 0.3);
+      border-radius: 2px;
+    }
+
+    .road.highway {
+      background: rgba(255, 200, 50, 0.25);
+      height: 4px;
+    }
+
+    .road.highway-vertical {
+      background: rgba(255, 200, 50, 0.25);
+      width: 4px;
+    }
+
+    .pin {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -100%);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pin:hover {
+      transform: translate(-50%, -110%) scale(1.05);
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s;
+      }
+
+    .pin-dot.blue {
+      background: #1a5cff;
+    }
+    .pin-dot.green {
+      background: #0f9d58;
+    }
+    .pin-dot.orange {
+      background: #f5a623;
+    }
+    .pin-dot.red {
+      background: #e53e3e;
+    }
+    .pin-dot.purple {
+      background: #7c3aed;
+    }
+
+    .pin-label {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1f2a44;
+      background: rgba(255,255,255,0.92);
+      padding: 2px 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+
+    .pin-label.uppercase {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6f7d98;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .pin-tver { top: 48%; left: 52%; }
+    .pin-metallistov { top: 38%; left: 44%; }
+    .pin-zhornovka { top: 28%; left: 40%; }
+    .pin-batino { top: 18%; left: 38%; }
+    .pin-glazkovo { top: 58%; left: 48%; }
+    .pin-zavodskoy { top: 68%; left: 58%; }
+    .pin-avvakumovo { top: 10%; left: 60%; }
+    .pin-savvat { top: 5%; left: 52%; }
+    .pin-moskovskiy { top: 78%; left: 70%; }
+    .pin-moskovskoe { top: 85%; left: 65%; }
+    .pin-road { top: 42%; left: 75%; }
+    .pin-south { top: 92%; left: 50%; }
+    .pin-pisk { top: 55%; left: 30%; }
+    .pin-alisa { top: 25%; left: 75%; }
+    .pin-sites { top: 15%; left: 20%; }
+
+    .map-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #eef2f7;
+    }
+
+    .map-footer .coords {
+      font-size: 14px;
+      color: #6f7d98;
+    }
+
+    .map-footer .zoom-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      background: #f8faff;
+      border: 1.5px solid #eef2f7;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 300;
+      color: #1f2a44;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover {
+      border-color: #1a5cff;
+      background: #ffffff;
+      color: #1a5cff;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px 16px;
+      }
+      .header {
+        padding: 18px 18px 14px;
+      }
+      .map-container {
+        padding: 18px 16px 18px;
+      }
+      .logo {
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .nav a {
+        font-size: 13px;
+        padding: 10px 0;
+      }
+      .map-visual {
+        height: 320px;
+      }
+      .map-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .map-controls {
+        flex-wrap: wrap;
+      }
+      .map-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+      .map-title {
+        font-size: 18px;
+      }
+      .pin-label {
+        font-size: 9px;
+        padding: 1px 8px;
+      }
+      .pin-dot {
+        width: 10px;
+        height: 10px;
+        border-width: 2px;
+      }
+      .map-footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+      }
+      .map-footer .zoom-controls {
+        justify-content: center;
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 900px) {
+      .container {
+        max-width: 680px;
+      }
+      .map-visual {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="logo">Поехали!</div>
+
+      <div class="nav">
+        <a href="Главная.html">Главная</a>
+        <a href="Карта.html" class="active">Карта</a>
+        <a href="Фильтры.html">Фильтры</a>
+        <a href="Профиль.html">Профиль</a>
+      </div>
+    </div>
+
+    <div class="map-container">
+
+      <div class="map-header">
+        <div class="map-title">Карта мест</div>
+        
+      </div>
+
+      <div class="map-visual">
+
+        <div class="map-grid"></div>
+
+    
+        <div class="road" style="top:42%; left:10%; width:80%; height:2px;"></div>
+        <div class="road" style="top:55%; left:10%; width:60%; height:2px;"></div>
+        <div class="road highway" style="top:68%; left:20%; width:70%; height:3px;"></div>
+        <div class="road" style="top:80%; left:30%; width:55%; height:2px;"></div>
+        <div class="road highway-vertical" style="top:10%; left:42%; height:85%; width:3px;"></div>
+        <div class="road" style="top:10%; left:58%; height:40%; width:2px;"></div>
+        <div class="road" style="top:60%; left:62%; height:30%; width:2px;"></div>
+
+        <!-- Метки -->
+        <div class="pin pin-tver">
+          <div class="pin-dot blue"></div>
+          <span class="pin-label">Тверь</span>
+        </div>
+
+        <div class="pin pin-metallistov">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Металлистов</span>
+        </div>
+
+        <div class="pin pin-zhornovka">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Жорновка</span>
+        </div>
+
+        <div class="pin pin-batino">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Батино</span>
+        </div>
+
+        <div class="pin pin-glazkovo">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Глазково</span>
+        </div>
+
+        <div class="pin pin-zavodskoy">
+          <div class="pin-dot orange"></div>
+          <span class="pin-label uppercase">Заводской район</span>
+        </div>
+
+        <div class="pin pin-avvakumovo">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Аввакумово</span>
+        </div>
+
+        <div class="pin pin-savvat">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Савват Торфопр</span>
+        </div>
+
+        <div class="pin pin-moskovskiy">
+          <div class="pin-dot orange"></div>
+          <span class="pin-label uppercase">Московский район</span>
+        </div>
+
+        <div class="pin pin-moskovskoe">
+          <div class="pin-dot purple"></div>
+          <span class="pin-label">Московское ш.</span>
+        </div>
+
+        <div class="pin pin-road">
+          <div class="pin-dot purple"></div>
+          <span class="pin-label">28А-04В0</span>
+        </div>
+
+        <div class="pin pin-south">
+          <div class="pin-dot purple"></div>
+          <span class="pin-label">Южный обход</span>
+        </div>
+
+        <div class="pin pin-pisk">
+          <div class="pin-dot red"></div>
+          <span class="pin-label">Писк</span>
+        </div>
+
+        <div class="pin pin-alisa">
+          <div class="pin-dot blue"></div>
+          <span class="pin-label">Алиса AI</span>
+        </div>
+
+        <div class="pin pin-sites">
+          <div class="pin-dot green"></div>
+          <span class="pin-label">Сайты</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<script>
+
+async function drawTransport(){
+
+let layer=
+document.getElementById(
+"transportLayer"
+);
+
+layer.innerHTML="";
+
+
+let transport=[
+
+{
+api:
+"/poehali/backend/api/transport/buses.php",
+
+icon:
+"🚌",
+
+points:[
+
+[120,100],
+[250,220],
+[420,350]
+
+]
+
+},
+
+{
+api:
+"/poehali/backend/api/transport/taxi.php",
+
+icon:
+"🚕",
+
+points:[
+
+[800,180],
+[950,400]
+
+]
+
+},
+
+{
+api:
+"/poehali/backend/api/transport/scooters.php",
+
+icon:
+"🛴",
+
+points:[
+
+[700,520],
+[520,420]
+
+]
+
+},
+
+{
+api:
+"/poehali/backend/api/transport/bicycles.php",
+
+icon:
+"🚲",
+
+points:[
+
+[320,560],
+[1100,500]
+
+]
+
+}
+
+];
+
+
+for(let t of transport){
+
+try{
+
+let r=
+await fetch(
+t.api
+);
+
+let data=
+await r.json();
+
+data.forEach(
+
+(item,i)=>{
+
+let el=
+document.createElement(
+"div"
+);
+
+el.className=
+"transport";
+
+el.innerHTML=
+t.icon;
+
+let p=
+t.points[
+i%
+t.points.length
+];
+
+el.style.left=
+p[0]+"px";
+
+el.style.top=
+p[1]+"px";
+
+layer.appendChild(
+el
+);
+
+}
+
+);
+
+}
+
+catch(e){
+
+console.log(e);
+
+}
+
+}
+
+}
+
+drawTransport();
+
+</script>
+</body>
+</body>
+</html>

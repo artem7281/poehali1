@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поехали!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef1f6;
+      display: flex;
+      justify-content: center;
+      padding: 40px 30px;
+    }
+
+    .container {
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .header {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 36px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b1b32;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      background: #f0f2f7;
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .nav a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #6f7d98;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.25s;
+    }
+
+    .nav a:hover {
+      background: #e5e9f0;
+    }
+
+    .nav a.active {
+      background: #ffffff;
+      color: #1a5cff;
+      box-shadow: 0 2px 12px rgba(26, 92, 255, 0.12);
+      font-weight: 600;
+    }
+
+    .profile-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 40px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid #eef2f7;
+      margin-bottom: 18px;
+    }
+
+    .name-row .label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #6f7d98;
+    }
+
+    .name-row .value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0b1b32;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: #f8faff;
+      border-radius: 14px;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .menu-item:hover {
+      background: #eef2ff;
+      transform: translateX(4px);
+      box-shadow: 0 4px 14px rgba(26, 92, 255, 0.08);
+    }
+
+    .menu-item .left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-item .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .icon.settings {
+      background: #eef2ff;
+      color: #1a5cff;
+    }
+
+    .icon.support {
+      background: #e6f7ed;
+      color: #0f9d58;
+    }
+
+    .icon.card {
+      background: #fef3e2;
+      color: #f5a623;
+    }
+
+    .menu-item .label {
+      font-size: 15px;
+      font-weight: 450;
+      color: #1f2a44;
+    }
+
+    .menu-item .chevron {
+      color: #b0c0d4;
+      font-size: 18px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px 16px;
+      }
+      .header {
+        padding: 18px 18px 14px;
+      }
+      .profile-card {
+        padding: 20px 18px 18px;
+      }
+      .logo {
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .nav a {
+        font-size: 13px;
+        padding: 10px 0;
+      }
+      .name-row .value {
+        font-size: 16px;
+      }
+      .menu-item {
+        padding: 14px 16px;
+      }
+    }
+       .menu-item.logout-btn {
+      margin-top: 8px;
+      border: 1px solid #fee2e2;
+      background: #fff5f5;
+    }
+
+    .menu-item.logout-btn:hover {
+      background: #fee2e2;
+      border-color: #fecaca;
+      transform: translateX(4px);
+      box-shadow: 0 4px 14px rgba(229, 62, 62, 0.10);
+    }
+
+    @media (min-width: 701px) and (max-width: 900px) {
+      .container {
+        max-width: 680px;
+      }
+      .profile-card {
+        padding: 26px 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ШАПКА -->
+    <div class="header">
+      <div class="logo">Поехали!</div>
+
+      <div class="nav">
+        <a href="Главная.html">Главная</a>
+        <a href="Карта.html">Карта</a>
+        <a href="Фильтры.html">Фильтры</a>
+        <a href="Профиль.html" class="active">Профиль</a>
+      </div>
+    </div>
+
+    <div class="profile-card">
+
+      <div class="name-row">
+        <span class="label">Имя</span>
+        <span class="value">Алексей</span>
+        
+      </div>
+
+      <div class="menu-list">
+        <a href="Настройки.html" class="menu-item">
+          <div class="left">
+            <div class="icon settings">⚙</div>
+            <span class="label">Настройки</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="привязка.html" class="menu-item">
+          <div class="left">
+            <div class="icon card">💳</div>
+            <span class="label">Привязать карту</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="Поддержка.html" class="menu-item">
+          <div class="left">
+            <div class="icon support">💬</div>
+            <span class="label">Поддержка</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+         <a href="регистрация.html" class="menu-item logout-btn" id="logoutButton">
+          <div class="left">
+            <div class="icon logout">🚪</div>
+            <span class="label" style="color: #b91c1c; font-weight: 500;">Выйти</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+<div id="profile"></div>
+
+<script>
+
+async function loadProfile(){
+
+let r=
+await fetch(
+"/poehali/backend/api/users/users.php"
+);
+
+let users=
+await r.json();
+
+let u=
+users[0];
+
+document
+.getElementById(
+"profile"
+)
+.innerHTML=
+
+`
+<h2>${u.full_name}</h2>
+
+Телефон:
+${u.phone_number}
+
+<br>
+
+Email:
+${u.email}
+
+`;
+
+}
+
+loadProfile();
+
+</script>
+<script>
+
+async function loadUser(){
+
+try{
+
+let r=
+await fetch(
+"/poehali/backend/api/users/users.php"
+);
+
+let users=
+await r.json();
+
+if(users.length){
+
+document
+.getElementById(
+"userName"
+)
+.textContent=
+
+users[0]
+.full_name;
+
+}
+
+}
+catch(e){
+
+document
+.getElementById(
+"userName"
+)
+.textContent=
+
+"Ошибка";
+
+}
+
+}
+
+loadUser();
+
+</script>
+</body>
+</html>

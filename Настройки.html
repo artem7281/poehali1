@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Настройки</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f2f4f8;
+      padding: 12px;
+    }
+
+    .settings {
+      max-width: 340px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 14px 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b1b32;
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .item:last-of-type {
+      border-bottom: none;
+    }
+
+    .item-label {
+      font-size: 14px;
+      color: #1f2a44;
+      font-weight: 450;
+    }
+
+    .item-value {
+      font-size: 14px;
+      color: #6f7d98;
+      font-weight: 400;
+    }
+
+    .item-value.phone {
+      color: #0b1b32;
+      font-weight: 500;
+    }
+
+    .item-value.danger {
+      color: #e53e3e;
+    }
+
+    .toggle {
+      width: 40px;
+      height: 22px;
+      background: #cbd5e1;
+      border-radius: 40px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .toggle.active {
+      background: #1a5cff;
+    }
+
+    .toggle::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.25s;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .toggle.active::after {
+      transform: translateX(18px);
+    }
+
+    .chevron {
+      color: #b0c0d4;
+      font-size: 16px;
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .item-clickable {
+      cursor: pointer;
+    }
+
+    .item-clickable:hover .item-label {
+      color: #1a5cff;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .version {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #eef2f7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .version .item-label {
+      font-size: 13px;
+      color: #6f7d98;
+    }
+
+    .badge {
+      background: #eef2ff;
+      color: #1a5cff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 30px;
+    }
+
+    /* Статус уведомлений */
+    .notification-status {
+      font-size: 12px;
+      color: #6f7d98;
+      margin-left: 8px;
+      font-weight: 400;
+      transition: color 0.25s;
+    }
+
+    .notification-status.on {
+      color: #1a5cff;
+    }
+
+    .notification-status.off {
+      color: #e53e3e;
+    }
+
+    @media (max-width: 480px) {
+      .settings {
+        padding: 14px 12px 12px;
+      }
+      h1 {
+        font-size: 18px;
+      }
+      .item {
+        padding: 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="settings">
+    <h1>Настройки</h1>
+
+    <!-- Уведомления с переключателем -->
+    <div class="item">
+      <div style="display: flex; align-items: center;">
+        <span class="item-label">Разрешить уведомления</span>
+        <span class="notification-status on" id="notificationStatus">Вкл</span>
+      </div>
+      <div class="toggle active" id="notificationToggle"></div>
+    </div>
+
+    <div class="item">
+      <span class="item-label">Номер телефона</span>
+      <span class="item-value phone">+7 940 748 25 47</span>
+    </div>
+
+    <div class="item item-clickable">
+      <span class="item-label">Политика конфиденциальности</span>
+      <span class="chevron">›</span>
+    </div>
+
+    <div class="item item-clickable">
+      <span class="item-label">Тема приложения</span>
+      <div class="left-group">
+        <span class="item-value">Как в системе</span>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+
+    <div class="item item-clickable">
+      <span class="item-label">Язык приложения</span>
+      <div class="left-group">
+        <span class="item-value">Русский</span>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+
+    <div class="item item-clickable">
+        <span class="item-label" style="color: #e53e3e;">Удалить аккаунт</span>
+      <span class="chevron" style="color: #e53e3e;">›</span>
+    </div>
+
+    <div class="version">
+      <span class="item-label">Версия 1.2.0</span>
+      <span class="badge">Новые функции</span>
+    </div>
+  </div>
+
+  <script>
+   
+    const toggle = document.getElementById('notificationToggle');
+    const statusLabel = document.getElementById('notificationStatus');
+
+    function updateNotificationState(isActive) {
+      if (isActive) {
+        toggle.classList.add('active');
+        statusLabel.textContent = 'Вкл';
+        statusLabel.className = 'notification-status on';
+      } else {
+        toggle.classList.remove('active');
+        statusLabel.textContent = 'Выкл';
+        statusLabel.className = 'notification-status off';
+      }
+    }
+
+
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation(); 
+      const isActive = toggle.classList.contains('active');
+      updateNotificationState(!isActive);
+      
+      
+      console.log('Уведомления:', !isActive ? 'Включены' : 'Выключены');
+    });
+
+  </script>
+</body>
+</html>
